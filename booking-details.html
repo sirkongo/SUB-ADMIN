@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <meta name="theme-color" content="#0f172a">
+    <title>Booking Details | SIR KONG RIDES Sub-Admin</title>
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/forms.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/tables.css">
+
+    <link rel="stylesheet" href="assets/css/pages/booking-details.css">
+</head>
+
+<body data-page="booking-details">
+
+    <div class="admin-layout" id="adminLayout">
+
+        <aside id="adminSidebar" class="admin-sidebar">
+
+            <div id="adminSidebarContainer">
+
+                <div class="admin-sidebar-brand">
+                    <a href="bookings.html">SIR KONG RIDES</a>
+                    <span>Administration</span>
+                </div>
+
+                <nav class="admin-sidebar-nav" aria-label="Sub-admin navigation">
+                <a href="bookings.html" class="admin-nav-link">Bookings</a>
+                <a href="customers.html" class="admin-nav-link">Customers</a>
+                <a href="support.html" class="admin-nav-link">Support</a>
+                <a href="messages.html" class="admin-nav-link">Messages</a>
+                <a href="vehicles.html" class="admin-nav-link">Vehicles</a>
+                <a href="destinations.html" class="admin-nav-link">Destinations</a>
+            </nav>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+
+            <header id="adminTopbar" class="admin-topbar">
+                <div id="adminTopbarContainer"></div>
+            </header>
+
+            <main class="admin-content" id="bookingDetailsPage">
+
+                <div class="page-header">
+                    <div>
+                        <h1 id="bookingDetailsTitle">Booking Details</h1>
+                        <p id="bookingReference">Booking reference: —</p>
+                    </div>
+
+                    <a href="bookings.html"
+                       id="backToBookingsButton"
+                       class="btn btn-secondary">
+                        Back to Bookings
+                    </a>
+                </div>
+
+                <div id="bookingDetailsAlert"
+                     role="alert"
+                     aria-live="polite"
+                     hidden></div>
+
+                <section class="details-section">
+                    <h2>Booking Information</h2>
+
+                    <dl id="bookingInformation">
+                        <dt>Booking ID</dt>
+                        <dd id="bookingId">—</dd>
+
+                        <dt>Status</dt>
+                        <dd id="bookingStatus">—</dd>
+
+                        <dt>Created</dt>
+                        <dd id="bookingCreatedAt">—</dd>
+
+                        <dt>Pickup date</dt>
+                        <dd id="bookingPickupDate">—</dd>
+
+                        <dt>Return date</dt>
+                        <dd id="bookingReturnDate">—</dd>
+
+                        <dt>Pickup location</dt>
+                        <dd id="bookingPickupLocation">—</dd>
+
+                        <dt>Return location</dt>
+                        <dd id="bookingReturnLocation">—</dd>
+                    </dl>
+                </section>
+
+                <section class="details-section">
+                    <h2>Customer</h2>
+
+                    <p id="bookingCustomerName">—</p>
+                    <p id="bookingCustomerEmail">—</p>
+                    <p id="bookingCustomerPhone">—</p>
+
+                    <a href="#"
+                       id="viewBookingCustomerButton"
+                       hidden>
+                        View Customer
+                    </a>
+                </section>
+
+                <section class="details-section">
+                    <h2>Vehicle</h2>
+
+                    <img id="bookingVehicleImage"
+                         alt="Booked vehicle"
+                         hidden>
+
+                    <p id="bookingVehicleName">—</p>
+                    <p id="bookingVehicleRegistration">—</p>
+                    <p id="bookingVehicleCategory">—</p>
+
+                    <a href="#"
+                       id="viewBookingVehicleButton"
+                       hidden>
+                        View Vehicle
+                    </a>
+                </section>
+
+                <section class="details-section">
+                    <h2>Price Breakdown</h2>
+
+                    <dl>
+                        <dt>Rental amount</dt>
+                        <dd id="bookingRentalAmount">—</dd>
+
+                        <dt>Additional fees</dt>
+                        <dd id="bookingAdditionalFees">—</dd>
+
+                        <dt>Security deposit</dt>
+                        <dd id="bookingSecurityDeposit">—</dd>
+
+                        <dt>Discount</dt>
+                        <dd id="bookingDiscount">—</dd>
+
+                        <dt>Total</dt>
+                        <dd id="bookingTotalAmount">—</dd>
+
+                        <dt>Amount paid</dt>
+                        <dd id="bookingPaidAmount">—</dd>
+
+                        <dt>Balance</dt>
+                        <dd id="bookingOutstandingBalance">—</dd>
+                    </dl>
+                </section>
+
+                <section class="details-section">
+                    <h2>Payment Information</h2>
+                    <div id="bookingPaymentDetails"></div>
+                </section>
+
+                <section class="details-section">
+                    <h2>Operational Actions</h2>
+
+                    <div class="form-group">
+                        <label for="bookingActionReason">Reason / notes</label>
+                        <textarea id="bookingActionReason" rows="3"></textarea>
+                    </div>
+
+                    <button type="button"
+                            id="approveBookingButton"
+                            class="btn btn-primary">
+                        Approve Booking
+                    </button>
+
+                    <button type="button"
+                            id="rejectBookingButton"
+                            class="btn btn-danger">
+                        Reject Booking
+                    </button>
+
+                    <button type="button"
+                            id="confirmBookingButton"
+                            class="btn btn-primary">
+                        Confirm Booking
+                    </button>
+
+                    <button type="button"
+                            id="cancelBookingButton"
+                            class="btn btn-danger">
+                        Cancel Booking
+                    </button>
+                </section>
+
+                <section class="details-section">
+                    <h2>Booking History</h2>
+                    <div id="bookingStatusHistory"></div>
+                </section>
+
+                <p id="bookingDetailsLoading" role="status" hidden>
+                    Loading booking details...
+                </p>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/sub-admin-app.js"></script>
+</body>
+</html>
